@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tranzit — India Inland Freight Price Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #F7F6F2;
+  --white:     #FFFFFF;
+  --ink:       #0F1923;
+  --ink2:      #3A4350;
+  --muted:     #8A8F9A;
+  --border:    #E4E3DE;
+  --border2:   #D0CFC9;
+  --orange:    #E8500A;
+  --orange2:   #FF6B2B;
+  --orange-bg: #FFF2EC;
+  --orange-bd: #FBCFBA;
+  --green:     #059669;
+  --green-bg:  #ECFDF5;
+  --green-bd:  #A7F3D0;
+  --card-shadow: 0 1px 3px rgba(15,25,35,0.06), 0 1px 2px rgba(15,25,35,0.04);
+  --card-shadow-hover: 0 4px 12px rgba(15,25,35,0.10), 0 2px 4px rgba(15,25,35,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,246,242,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.logo-dot {
+  width: 8px; height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nav-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 100%);
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--orange);
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(30px, 5.5vw, 52px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.hero h1 .accent { color: var(--orange); }
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--ink2);
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* ── PILLS ── */
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  position: relative;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink2);
+}
+
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+
+/* ── FORM ── */
+.form-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0;
+}
+
+.search-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.search-header {
+  padding: 1.25rem 1.75rem 0;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.search-icon {
+  width: 32px; height: 32px;
+  background: var(--orange-bg);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.search-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.search-body {
+  padding: 1.25rem 1.75rem 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 768px) {
+  .search-body { grid-template-columns: 1fr 1fr; }
+  .compare-btn { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .search-body { grid-template-columns: 1fr; }
+  .form-wrap { padding: 1.5rem 1rem 0; }
+  nav { padding: 0 1rem; }
+  .hero { padding: 3rem 1rem 2rem; }
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238A8F9A'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px;
+  padding-right: 32px;
+  background-color: var(--bg);
+}
+
+.field select:focus,
+.field input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(232,80,10,0.08);
+  background: var(--white);
+}
+
+.field input::placeholder { color: var(--muted); }
+
+.compare-btn {
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 11px 24px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  transition: background 0.15s, transform 0.1s;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.compare-btn:hover { background: var(--orange2); }
+.compare-btn:active { transform: scale(0.98); }
+
+/* ── RESULTS ── */
+.results-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.results-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+  margin: 2rem 0 1rem;
+}
+
+.results-route {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.route-chip {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.results-savings {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 500;
+  background: var(--green-bg);
+  border: 1px solid var(--green-bd);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── RESULT CARD ── */
+.r-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 10px;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+  animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.r-card:nth-child(2) { animation-delay: 0.06s; }
+.r-card:nth-child(3) { animation-delay: 0.12s; }
+.r-card:nth-child(4) { animation-delay: 0.18s; }
+.r-card:nth-child(5) { animation-delay: 0.24s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.r-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--border2);
+}
+
+.r-card.best-card {
+  border-color: #6EE7B7;
+  background: linear-gradient(135deg, #F0FDF8 0%, var(--white) 50%);
+}
+
+.r-card.best-card:hover { border-color: var(--green); }
+
+/* ── CARD TOP ── */
+.card-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.carrier-info { display: flex; align-items: center; gap: 14px; }
+
+.c-avatar {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.c-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+
+.c-type {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.best-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-bd);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin-top: 5px;
+  letter-spacing: 0.2px;
+}
+
+.best-badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.price-right { text-align: right; }
+
+.price-total {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.best-card .price-total { color: #047857; }
+
+.price-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* ── BREAKDOWN ── */
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 540px) {
+  .breakdown { grid-template-columns: repeat(2, 1fr); }
+  .price-total { font-size: 22px; }
+}
+
+.b-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.b-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.b-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+
+/* ── BOOK BTN ── */
+.book-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  text-decoration: none;
+  background: var(--white);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.book-link:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.best-card .book-link {
+  border-color: #A7F3D0;
+  color: #047857;
+  background: var(--green-bg);
+}
+
+.best-card .book-link:hover {
+  border-color: var(--green);
+  background: #D1FAE5;
+}
+
+/* ── DISCLAIMER ── */
+.disclaimer {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.disclaimer strong { color: var(--ink2); font-weight: 500; }
+
+/* ── ERROR ── */
+.error-state {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.error-state p { font-size: 14px; color: var(--muted); }
+.error-state strong { color: var(--ink); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.footer-text { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    Tranzit
+  </div>
+  <span class="nav-tag">India Inland Freight · Beta</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+
+  <div class="hero-eyebrow">
+    India's freight price discovery platform
+  </div>
+
+  <h1>Compare freight prices<br/>across every major <span class="accent">carrier.</span></h1>
+
+  <p class="hero-sub">
+    Enter your route, vehicle type, and load — get a complete price breakdown including base freight, toll, fuel surcharge, and GST. Instantly.
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill"><span class="pill-dot"></span>50 routes covered</span>
+    <span class="pill"><span class="pill-dot"></span>5 carriers compared</span>
+    <span class="pill"><span class="pill-dot"></span>Toll + GST included</span>
+    <span class="pill"><span class="pill-dot"></span>26 cities</span>
+    <span class="pill"><span class="pill-dot"></span>No signup needed</span>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap">
+  <div class="search-card">
+    <div class="search-header">
+      <div class="search-icon">
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+          <path d="M2 8h12M8 2l6 6-6 6" stroke="#E8500A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="search-title">Shipment details</span>
+    </div>
+
+    <div class="search-body">
+      <div class="field">
+        <label>Pickup city</label>
+        <select id="from">
+          <option value="">Select city</option>
+          <option>Ahmedabad</option><option>Amritsar</option><option>Bangalore</option>
+          <option>Bhopal</option><option>Bhubaneswar</option><option>Chandigarh</option>
+          <option>Chennai</option><option>Coimbatore</option><option>Delhi</option>
+          <option>Goa</option><option>Guwahati</option><option>Hyderabad</option>
+          <option>Indore</option><option>Jaipur</option><option>Kochi</option>
+          <option>Kolkata</option><option>Lucknow</option><option>Ludhiana</option>
+          <option>Mumbai</option><option>Nagpur</option><option>Patna</option>
+          <option>Pune</option><option>Rajkot</option><option>Surat</option>
+          <option>Vadodara</option><option>Visakhapatnam</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Destination city</label>
+        <select id="to">
+          <option value="">Select city</option>
+          <option>Ahmedabad</option><option>Amritsar</option><option>Bangalore</option>
+          <option>Bhopal</option><option>Bhubaneswar</option><option>Chandigarh</option>
+          <option>Chennai</option><option>Coimbatore</option><option>Delhi</option>
+          <option>Goa</option><option>Guwahati</option><option>Hyderabad</option>
+          <option>Indore</option><option>Jaipur</option><option>Kochi</option>
+          <option>Kolkata</option><option>Lucknow</option><option>Ludhiana</option>
+          <option>Mumbai</option><option>Nagpur</option><option>Patna</option>
+          <option>Pune</option><option>Rajkot</option><option>Surat</option>
+          <option>Vadodara</option><option>Visakhapatnam</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Vehicle type</label>
+        <select id="vehicle">
+          <option value="">Select vehicle</option>
+          <option value="ace">Tata Ace (upto 750 kg)</option>
+          <option value="pickup">Pickup / 407 (upto 1.5T)</option>
+          <option value="lcv">LCV 14-ft (3–5T)</option>
+          <option value="hcv">HCV 20-ft (7–10T)</option>
+          <option value="sxl">32-ft SXL (15–20T)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Freight load (kg)</label>
+        <input type="number" id="load" placeholder="e.g. 2000" min="1" max="25000" />
+      </div>
+
+      <button class="compare-btn" onclick="compare()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+          <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Compare
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-wrap" id="results"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span class="logo-dot"></span>
+    Tranzit
+  </div>
+  <span class="footer-text">India Inland Freight Price Discovery · Prices are indicative. Confirm final rates with the carrier before booking.</span>
+</footer>
+
+<script>
+const ROUTES = {
+  "Delhi-Mumbai": 1400, "Delhi-Pune": 1500, "Delhi-Bangalore": 2150,
+  "Delhi-Hyderabad": 1550, "Delhi-Ahmedabad": 950, "Delhi-Surat": 1150,
+  "Delhi-Chennai": 2200, "Delhi-Kolkata": 1500, "Delhi-Nagpur": 1100,
+  "Delhi-Jaipur": 280, "Delhi-Lucknow": 550, "Delhi-Chandigarh": 260,
+  "Delhi-Amritsar": 450, "Delhi-Ludhiana": 310, "Delhi-Indore": 800,
+  "Delhi-Bhopal": 780, "Delhi-Patna": 1000,
+  "Mumbai-Bangalore": 1000, "Mumbai-Hyderabad": 750, "Mumbai-Chennai": 1350,
+  "Mumbai-Pune": 150, "Mumbai-Kolkata": 2000, "Mumbai-Nagpur": 820,
+  "Mumbai-Ahmedabad": 550, "Mumbai-Surat": 290, "Mumbai-Vadodara": 400,
+  "Mumbai-Indore": 600, "Mumbai-Goa": 590, "Mumbai-Rajkot": 650,
+  "Bangalore-Chennai": 350, "Bangalore-Hyderabad": 570, "Bangalore-Kochi": 550,
+  "Bangalore-Coimbatore": 360, "Bangalore-Kolkata": 1900,
+  "Chennai-Coimbatore": 500, "Chennai-Kochi": 700,
+  "Chennai-Visakhapatnam": 800, "Chennai-Kolkata": 1700,
+  "Hyderabad-Visakhapatnam": 630, "Hyderabad-Nagpur": 500,
+  "Pune-Bangalore": 850, "Pune-Hyderabad": 550, "Pune-Nagpur": 700,
+  "Ahmedabad-Surat": 270, "Ahmedabad-Indore": 450, "Ahmedabad-Rajkot": 220,
+  "Kolkata-Patna": 600, "Kolkata-Bhubaneswar": 440, "Kolkata-Guwahati": 1000,
+  "Jaipur-Mumbai": 1200
+};
+
+const VEHICLE = {
+  ace:    { label: "Tata Ace",   mult: 1.0, tollMult: 1.0, maxLoad: 750 },
+  pickup: { label: "Pickup/407", mult: 1.5, tollMult: 1.2, maxLoad: 1500 },
+  lcv:    { label: "LCV 14-ft",  mult: 2.2, tollMult: 1.6, maxLoad: 5000 },
+  hcv:    { label: "HCV 20-ft",  mult: 3.5, tollMult: 2.1, maxLoad: 10000 },
+  sxl:    { label: "32-ft SXL",  mult: 5.2, tollMult: 2.8, maxLoad: 20000 }
+};
+
+const CARRIERS = [
+  {
+    name: "Porter",
+    short: "PO",
+    type: "App-based city & intercity freight",
+    ratePerKm: 13.5, fuelSurcharge: 0.06, minCharge: 1200,
+    url: "https://porter.in",
+    avatarBg: "#EFF6FF", avatarColor: "#1D4ED8", avatarBorder: "#BFDBFE"
+  },
+  {
+    name: "Shiprocket Cargo",
+    short: "SR",
+    type: "E-commerce & MSME freight",
+    ratePerKm: 11.8, fuelSurcharge: 0.08, minCharge: 900,
+    url: "https://shiprocket.in/cargo",
+    avatarBg: "#F5F3FF", avatarColor: "#7C3AED", avatarBorder: "#DDD6FE"
+  },
+  {
+    name: "GATI-KWE",
+    short: "GT",
+    type: "Express surface freight",
+    ratePerKm: 15.2, fuelSurcharge: 0.05, minCharge: 1500,
+    url: "https://gati.com",
+    avatarBg: "#FFF7ED", avatarColor: "#C2410C", avatarBorder: "#FED7AA"
+  },
+  {
+    name: "TCI Freight",
+    short: "TC",
+    type: "Full truckload specialist",
+    ratePerKm: 12.9, fuelSurcharge: 0.07, minCharge: 2000,
+    url: "https://tcil.com",
+    avatarBg: "#F0FDF4", avatarColor: "#15803D", avatarBorder: "#BBF7D0"
+  },
+  {
+    name: "Delhivery",
+    short: "DL",
+    type: "Tech-enabled surface logistics",
+    ratePerKm: 14.6, fuelSurcharge: 0.06, minCharge: 1100,
+    url: "https://delhivery.com",
+    avatarBg: "#FFF1F2", avatarColor: "#BE123C", avatarBorder: "#FECDD3"
+  }
+];
+
+const TOLL_BASE = 1.15;
+const GST      = 0.05;
+
+function inr(n) {
+  return "₹" + Math.round(n).toLocaleString("en-IN");
+}
+
+function dist(a, b) {
+  return ROUTES[a + "-" + b] || ROUTES[b + "-" + a] || null;
+}
+
+function calc(c, km, vKey) {
+  const v    = VEHICLE[vKey];
+  const base = Math.max(c.ratePerKm * v.mult * km, c.minCharge);
+  const fuel = base * c.fuelSurcharge;
+  const toll = TOLL_BASE * v.tollMult * km;
+  const sub  = base + fuel + toll;
+  const gst  = sub * GST;
+  return {
+    base: Math.round(base), fuel: Math.round(fuel),
+    toll: Math.round(toll), gst:  Math.round(gst),
+    total: Math.round(sub + gst)
+  };
+}
+
+function compare() {
+  const from = document.getElementById("from").value;
+  const to   = document.getElementById("to").value;
+  const vKey = document.getElementById("vehicle").value;
+  const load = parseInt(document.getElementById("load").value) || 0;
+  const el   = document.getElementById("results");
+
+  if (!from || !to || !vKey || !load) {
+    el.innerHTML = `<div class="error-state"><p>Please fill in all four fields to compare prices.</p></div>`;
+    return;
+  }
+  if (from === to) {
+    el.innerHTML = `<div class="error-state"><p>Pickup and destination cannot be the same city.</p></div>`;
+    return;
+  }
+  const v = VEHICLE[vKey];
+  if (load > v.maxLoad) {
+    el.innerHTML = `<div class="error-state"><p>Load of <strong>${load.toLocaleString("en-IN")} kg</strong> exceeds the max capacity of ${v.label} (<strong>${v.maxLoad.toLocaleString("en-IN")} kg</strong>). Please select a larger vehicle type.</p></div>`;
+    return;
+  }
+  const km = dist(from, to);
+  if (!km) {
+    el.innerHTML = `<div class="error-state"><p>Route <strong>${from} → ${to}</strong> is not in our database yet. We cover 50 major routes — try another city pair.</p></div>`;
+    return;
+  }
+
+  const rows = CARRIERS
+    .map(c => ({ ...c, r: calc(c, km, vKey) }))
+    .sort((a, b) => a.r.total - b.r.total);
+
+  const savings = rows[rows.length - 1].r.total - rows[0].r.total;
+
+  let html = `
+    <div class="results-bar">
+      <div class="results-route">
+        <span class="route-chip">${from}</span>
+        <svg width="14" height="10" fill="none" viewBox="0 0 14 10"><path d="M1 5h12M8 1l4 4-4 4" stroke="#8A8F9A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="route-chip">${to}</span>
+        <span style="font-size:12px;color:var(--muted);margin-left:4px;">${km.toLocaleString("en-IN")} km · ${v.label} · ${load.toLocaleString("en-IN")} kg</span>
+      </div>
+      <span class="results-savings">Save up to ${inr(savings)} by choosing wisely</span>
+    </div>
+  `;
+
+  rows.forEach((c, i) => {
+    const best = i === 0;
+    html += `
+      <div class="r-card ${best ? 'best-card' : ''}">
+        <div class="card-top">
+          <div class="carrier-info">
+            <div class="c-avatar" style="background:${c.avatarBg};color:${c.avatarColor};border-color:${c.avatarBorder};">${c.short}</div>
+            <div>
+              <div class="c-name">${c.name}</div>
+              <div class="c-type">${c.type}</div>
+              ${best ? '<div class="best-badge">Lowest price</div>' : ''}
+            </div>
+          </div>
+          <div class="price-right">
+            <div class="price-total">${inr(c.r.total)}</div>
+            <div class="price-label">Total incl. GST</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="b-cell">
+            <div class="b-label">Base freight</div>
+            <div class="b-value">${inr(c.r.base)}</div>
+          </div>
+          <div class="b-cell">
+            <div class="b-label">Fuel surcharge</div>
+            <div class="b-value">${inr(c.r.fuel)}</div>
+          </div>
+          <div class="b-cell">
+            <div class="b-label">Toll (highway)</div>
+            <div class="b-value">${inr(c.r.toll)}</div>
+          </div>
+          <div class="b-cell">
+            <div class="b-label">GST @ 5% GTA</div>
+            <div class="b-value">${inr(c.r.gst)}</div>
+          </div>
+        </div>
+
+        <a class="book-link" href="${c.url}" target="_blank" rel="noopener noreferrer">
+          Book on ${c.name}
+          <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    `;
+  });
+
+  html += `
+    <div class="disclaimer">
+      <strong>About these prices —</strong> Base freight is calculated from each carrier's standard per-km rate card for your vehicle type. Toll is estimated using highway distance and vehicle axle category. GST applied at 5% under Goods Transport Agency (GTA) rules. Fuel surcharge varies per carrier (5–8%).
+      <br /><strong>Note:</strong> These are indicative prices. Final prices on the carrier's website may vary due to route availability, seasonal demand, loading/unloading charges, and detention fees. Always verify before booking.
+    </div>
+  `;
+
+  el.innerHTML = html;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Enter") compare(); });
+</script>
+</body>
+</html>
